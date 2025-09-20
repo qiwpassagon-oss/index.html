@@ -1,0 +1,233 @@
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โรงเรียนกู่ทองพิทยาคม | บันทึกคะแนนพฤติกรรม</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .hidden-section {
+            display: none;
+        }
+        .main-bg {
+            background: linear-gradient(to right bottom, #FF7F00, #FFB900);
+        }
+        .header-footer-bg {
+            background: linear-gradient(to right, #1A237E, #3F51B5);
+        }
+        .primary-orange {
+            background-color: #FF5722;
+        }
+        .primary-blue {
+            background-color: #2196F3;
+        }
+        .text-primary-orange {
+            color: #FF5722;
+        }
+        .text-primary-blue {
+            color: #2196F3;
+        }
+        .text-header-footer {
+            color: #FFFFFF;
+        }
+        .btn-hover-effect:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            filter: brightness(1.1);
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="main-bg font-sans leading-normal tracking-normal text-white" style="font-family: 'Kanit', sans-serif;">
+
+    <header class="header-footer-bg shadow-xl sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="#home" class="text-3xl font-extrabold text-header-footer hover:text-white transition duration-300 drop-shadow-md" onclick="showSection('home')">
+                    โรงเรียนกู่ทองพิทยาคม
+                </a>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#home" class="text-white text-xl hover:text-primary-orange transition duration-300 font-medium py-2 px-4 rounded-lg hover:bg-white/10" onclick="showSection('home')">
+                    หน้าหลัก
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        
+        <section id="home" class="mb-12 animate-fade-in">
+            <h1 class="text-6xl font-extrabold text-center text-primary-blue mb-8 drop-shadow-lg leading-tight">บันทึกคะแนนพฤติกรรมนักเรียน</h1>
+            <p class="text-xl text-center max-w-3xl mx-auto mb-12 opacity-90">
+                กรุณาเลือกชื่อนักเรียนเพื่อบันทึกและดูข้อมูลพฤติกรรมได้อย่างง่ายดาย
+            </p>
+            <div id="student-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            </div>
+        </section>
+
+        <section id="detail" class="hidden-section mb-8 animate-fade-in-up">
+            <h1 id="student-name" class="text-5xl font-extrabold text-center text-primary-blue mb-8 drop-shadow-lg"></h1>
+            <div class="bg-white p-10 rounded-3xl shadow-2xl max-w-2xl mx-auto border-t-8 border-primary-orange transform transition-transform duration-500 ease-in-out">
+                <div class="mb-6 text-center">
+                    <h2 class="text-3xl font-bold text-primary-orange mb-3">คะแนนพฤติกรรมสะสม: <span id="student-score" class="text-primary-blue font-extrabold text-5xl"></span></h2>
+                </div>
+                <div class="mb-6">
+                    <h2 class="text-2xl font-semibold text-primary-orange mb-3 border-b-2 border-gray-200 pb-2">ประวัติพฤติกรรม</h2>
+                    <ul id="behavior-list" class="list-disc list-inside text-lg text-gray-700 space-y-2 pl-4">
+                    </ul>
+                </div>
+                <div class="mt-10">
+                    <h2 class="text-2xl font-semibold text-primary-orange mb-3 border-b-2 border-gray-200 pb-2">บันทึกพฤติกรรมเพิ่มเติม</h2>
+                    <textarea id="behavior-input" class="w-full h-36 p-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-primary-blue/50 text-gray-700 shadow-inner placeholder-gray-400" placeholder="ระบุพฤติกรรมและคะแนน (+1, -1) เช่น 'มาสาย -1' หรือ 'ช่วยงานครู +1'"></textarea>
+                    <button onclick="saveBehavior()" class="mt-4 primary-orange text-white py-3 px-8 rounded-xl hover:bg-orange-600 transition duration-300 btn-hover-effect font-bold text-lg shadow-md">
+                        บันทึก
+                    </button>
+                </div>
+                <div class="mt-10 text-center">
+                    <button onclick="showSection('home')" class="text-gray-600 hover:text-primary-blue transition duration-300 text-lg font-medium p-2 rounded-lg hover:bg-gray-100">
+                        ← กลับสู่หน้าหลัก
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="header-footer-bg text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-lg opacity-90">© 2025 โรงเรียนกู่ทองพิทยาคม. สงวนลิขสิทธิ์</p>
+        </div>
+    </footer>
+
+    <script>
+        let students = [
+            { id: 1, name: "นายจักรพรรดิ์ ธนะกลม", behaviors: ["ความประพฤติดีเยี่ยม", "ช่วยเหลือครูและเพื่อน"], score: 100 },
+            { id: 2, name: "นายภาสกร ชาติวงษ์", behaviors: ["เข้าร่วมกิจกรรมของโรงเรียนสม่ำเสมอ"], score: 100 },
+            { id: 3, name: "นายอติชาติ สีดาอุบล", behaviors: ["มีความรับผิดชอบในการทำงานที่ได้รับมอบหมาย"], score: 100 },
+            { id: 4, name: "นางสาวณัฐธิดา เหล่าจันอัน", behaviors: ["มีภาวะผู้นำ", "เป็นที่ปรึกษาให้เพื่อนได้"], score: 100 },
+            { id: 5, name: "นางสาวปัทมาพร เหล่าอัน", behaviors: ["ส่งงานตรงเวลา", "ตั้งใจเรียน"], score: 100 },
+            { id: 6, name: "นางสาวปรายฟ้า สีหาพุด", behaviors: ["เป็นตัวแทนโรงเรียนในการแข่งขันทางวิชาการ"], score: 100 },
+            { id: 7, name: "นางสาวพุทธิดา จ่าหนองหว้า", behaviors: ["มีความคิดสร้างสรรค์", "ชอบทำโครงงาน"], score: 100 },
+            { id: 8, name: "นางสาววราภรณ์ วรจักร์", behaviors: ["มีน้ำใจ", "มักช่วยเพื่อนเวลาที่เพื่อนมีปัญหา"], score: 100 },
+            { id: 9, name: "นางสาววริศรา นามวงษ์", behaviors: ["ทำงานกลุ่มได้ดี", "มีทัศนคติที่ดี"], score: 100 },
+            { id: 10, name: "นางสาววัชราภรณ์ วรจักร์", behaviors: ["มีระเบียบวินัย", "มาโรงเรียนแต่เช้าทุกวัน"], score: 100 },
+            { id: 11, name: "นางสาวอัญชัน ชัยสาร", behaviors: ["มักเป็นอาสาสมัครเข้าร่วมกิจกรรมต่างๆ"], score: 100 },
+            { id: 12, name: "นางสาวสุภาภัทร โตทรายมูล", behaviors: ["มีความกระตือรือร้นในการเรียนรู้สิ่งใหม่ๆ"], score: 100 },
+            { id: 13, name: "นางสาวบุญยวีร์ ผางนาง", behaviors: ["มีมนุษยสัมพันธ์ดี", "เข้ากับเพื่อนได้ทุกคน"], score: 100 },
+            { id: 14, name: "นายจักรพล กาลพันธ์", behaviors: ["มีความคิดริเริ่มสร้างสรรค์", "มักเสนอไอเดียใหม่ๆ"], score: 100 },
+            { id: 15, name: "นายชาญชัย อินทะวงษ์", behaviors: ["เป็นผู้ฟังที่ดี", "รับฟังความคิดเห็นของผู้อื่น"], score: 100 },
+            { id: 16, name: "นางสาวนวลจันทร์ หงษ์ทัพ", behaviors: ["มีความขยันหมั่นเพียร", "ทบทวนบทเรียนอย่างสม่ำเสมอ"], score: 100 }
+        ];
+
+        let currentStudent = null;
+
+        function saveStudentsData() {
+            localStorage.setItem('studentsData', JSON.stringify(students));
+        }
+
+        function loadStudentsData() {
+            try {
+                const data = localStorage.getItem('studentsData');
+                if (data) {
+                    return JSON.parse(data);
+                }
+            } catch (error) {
+                console.error("Failed to parse students data from localStorage.", error);
+            }
+            return null;
+        }
+
+        function renderStudentList() {
+            const container = document.getElementById('student-list-container');
+            container.innerHTML = '';
+            students.forEach(student => {
+                const card = `
+                    <div onclick="showDetail(${student.id})" class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 card-hover-effect border-t-4 border-primary-blue">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">${student.id}. ${student.name}</h3>
+                        <p class="text-md text-gray-600 mb-4">คะแนน: <span class="font-bold text-primary-orange text-lg">${student.score}</span></p>
+                        <button onclick="event.stopPropagation(); showDetail(${student.id})" class="w-full primary-blue text-white py-2.5 rounded-xl hover:bg-blue-600 transition duration-300 btn-hover-effect font-bold text-base shadow-md">
+                            ดู/บันทึกพฤติกรรม
+                        </button>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+        
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('main section');
+            sections.forEach(section => section.classList.add('hidden-section'));
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.remove('hidden-section');
+            }
+        }
+        
+        function showDetail(studentId) {
+            currentStudent = students.find(s => s.id === studentId);
+            if (currentStudent) {
+                document.getElementById('student-name').textContent = currentStudent.name;
+                document.getElementById('student-score').textContent = currentStudent.score;
+                
+                const behaviorList = document.getElementById('behavior-list');
+                behaviorList.innerHTML = '';
+                currentStudent.behaviors.forEach(behavior => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = behavior;
+                    behaviorList.appendChild(listItem);
+                });
+                
+                showSection('detail');
+            }
+        }
+
+        function saveBehavior() {
+            const input = document.getElementById('behavior-input').value.trim();
+            if (input === "") {
+                alert("กรุณาป้อนข้อมูลพฤติกรรมก่อนบันทึก");
+                return;
+            }
+
+            const parts = input.match(/^(.*?)\s*([+-]\d+)$/);
+            const behaviorDescription = parts ? parts[1].trim() : input;
+            const scoreChange = parts ? parseInt(parts[2]) : 0;
+            
+            if (currentStudent) {
+                updateStudentData(scoreChange, behaviorDescription);
+                document.getElementById('behavior-input').value = ''; 
+            }
+        }
+        
+        function updateStudentData(scoreChange, description) {
+            currentStudent.score += scoreChange;
+            document.getElementById('student-score').textContent = currentStudent.score;
+            
+            const newBehaviorText = description + (scoreChange !== 0 ? ` (${scoreChange > 0 ? '+' : ''}${scoreChange})` : '');
+            currentStudent.behaviors.push(newBehaviorText);
+            
+            const behaviorList = document.getElementById('behavior-list');
+            const listItem = document.createElement('li');
+            listItem.textContent = newBehaviorText;
+            behaviorList.appendChild(listItem);
+
+            alert("บันทึกข้อมูลพฤติกรรมเรียบร้อยแล้ว!");
+            
+            saveStudentsData();
+            renderStudentList();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedStudents = loadStudentsData();
+            if (savedStudents) {
+                students = savedStudents;
+            }
+            renderStudentList();
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
